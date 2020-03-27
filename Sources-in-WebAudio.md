@@ -8,27 +8,19 @@ A simple way to do this is to set an HTML5 audio tag as the source:
 
 Another way is to perform the search in an ajax request to a specific address, 
 `var soundSource;
-
   ajaxRequest = new XMLHttpRequest();
-
   ajaxRequest.open('GET', 'https://mdn.github.io/voice-change-o-matic/audio/concert-crowd.ogg', true);
-
   ajaxRequest.responseType = 'arraybuffer';
-
-
   ajaxRequest.onload = function() {
     var audioData = ajaxRequest.response;
-
     audioCtx.decodeAudioData(audioData, function(buffer) {
       soundSource = audioCtx.createBufferSource();
       convolver.buffer = buffer;
     }, function(e){ console.log("Error with decoding audio data" + e.err);});
-
     //soundSource.connect(audioCtx.destination);
     //soundSource.loop = true;
     //soundSource.start();
   };
-
-  ajaxRequest.send();`
+  ajaxRequest.send(); `
 
 
